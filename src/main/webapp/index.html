@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Proyectos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .navbar { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #ddd; }
+        .nav-btn { background-color: #2196F3; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 5px; font-size: 16px;}
+        .nav-btn:hover { background-color: #0b7dda; }
+        .container { display: flex; gap: 40px; }
+        .form-section, .table-section { flex: 1; }
+        input, select, button { display: block; margin-bottom: 10px; width: 100%; padding: 8px; box-sizing: border-box; }
+        .btn-submit { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .btn-submit:hover { background-color: #45a049; }
+        .btn-delete { background-color: #f44336; color: white; width: auto; display: inline; border: none; padding: 5px 10px; cursor: pointer;}
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .seccion { display: none; }
+        .seccion.activa { display: block; }
+    </style>
+</head>
+<body>
+
+    <h2>Sistema de Gestión de Proyectos Estudiantiles</h2>
+
+    <div class="navbar">
+        <button class="nav-btn" onclick="mostrarSeccion('sec-estudiantes')">Estudiantes</button>
+        <button class="nav-btn" onclick="mostrarSeccion('sec-docentes')">Docentes</button>
+        <button class="nav-btn" onclick="mostrarSeccion('sec-proyectos')">Proyectos</button>
+        <button class="nav-btn" onclick="mostrarSeccion('sec-actividades')">Actividades</button>
+        <button class="nav-btn" onclick="mostrarSeccion('sec-entregables')">Entregables</button>
+    </div>
+
+    <div id="sec-estudiantes" class="seccion activa">
+        <div class="container">
+            <div class="form-section">
+                <h3>Registrar Nuevo Estudiante</h3>
+                <form id="formEstudiante">
+                    <label>Nombre:</label><input type="text" id="est-nombre" required>
+                    <label>Correo:</label><input type="email" id="est-correo" required>
+                    <label>Programa Académico:</label><input type="text" id="est-programa" required>
+                    <button type="submit" class="btn-submit">Guardar Estudiante</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h3>Lista de Estudiantes</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Programa</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaEstudiantes"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="sec-docentes" class="seccion">
+        <div class="container">
+            <div class="form-section">
+                <h3>Registrar Nuevo Docente</h3>
+                <form id="formDocente">
+                    <label>Nombre:</label><input type="text" id="doc-nombre" required>
+                    <label>Correo:</label><input type="email" id="doc-correo" required>
+                    <label>Área:</label><input type="text" id="doc-area" required>
+                    <button type="submit" class="btn-submit">Guardar Docente</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h3>Lista de Docentes</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Área</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaDocentes"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="sec-proyectos" class="seccion">
+        <div class="container">
+            <div class="form-section">
+                <h3>Registrar Nuevo Proyecto</h3>
+                <form id="formProyecto">
+                    <label>Nombre del Proyecto:</label><input type="text" id="proy-nombre" required>
+                    <label>Descripción:</label><input type="text" id="proy-desc" required>
+                    <label>Fecha de Inicio:</label><input type="date" id="proy-inicio" required>
+                    <label>Fecha de Fin:</label><input type="date" id="proy-fin" required>
+                    <label>Docente Asignado:</label>
+                    <select id="proy-docente" required></select>
+                    <button type="submit" class="btn-submit">Guardar Proyecto</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h3>Lista de Proyectos</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Proyecto</th><th>Fechas</th><th>Tutor</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaProyectos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="sec-actividades" class="seccion">
+        <div class="container">
+            <div class="form-section">
+                <h3>Registrar Nueva Actividad</h3>
+                <form id="formActividad">
+                    <label>Nombre de la Actividad:</label><input type="text" id="act-nombre" required>
+                    <label>Descripción:</label><input type="text" id="act-desc" required>
+                    <label>Fecha de Entrega:</label><input type="date" id="act-entrega" required>
+                    <label>Proyecto al que pertenece:</label>
+                    <select id="act-proyecto" required></select>
+                    <button type="submit" class="btn-submit">Guardar Actividad</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h3>Lista de Actividades</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Actividad</th><th>Fecha Límite</th><th>Proyecto</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaActividades"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="sec-entregables" class="seccion">
+        <div class="container">
+            <div class="form-section">
+                <h3>Subir Entregable</h3>
+                <form id="formEntregable">
+                    <label>Estudiante:</label>
+                    <select id="ent-estudiante" required></select>
+                    
+                    <label>Actividad:</label>
+                    <select id="ent-actividad" required></select>
+                    
+                    <label>Estado del Entregable:</label>
+                    <select id="ent-estado" required>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en progreso">En Progreso</option>
+                        <option value="entregado">Entregado</option>
+                    </select>
+
+                    <label>Fecha de Subida:</label>
+                    <input type="date" id="ent-fecha" required>
+
+                    <button type="submit" class="btn-submit">Guardar Entregable</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h3>Lista de Entregables</h3>
+                <table>
+                    <thead><tr><th>ID</th><th>Estudiante</th><th>Actividad</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaEntregables"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_ESTUDIANTES = 'resources/estudiantes';
+        const API_DOCENTES = 'resources/docentes';
+        const API_PROYECTOS = 'resources/proyectos';
+        const API_ACTIVIDADES = 'resources/actividades';
+        const API_ENTREGABLES = 'resources/entregables';
+
+        // Navegación
+        function mostrarSeccion(idSeccion) {
+            document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+            document.getElementById(idSeccion).classList.add('activa');
+            
+            if(idSeccion === 'sec-estudiantes') cargarEstudiantes();
+            if(idSeccion === 'sec-docentes') cargarDocentes();
+            if(idSeccion === 'sec-proyectos') { cargarProyectos(); cargarListaDocentesEnSelect(); }
+            if(idSeccion === 'sec-actividades') { cargarActividades(); cargarListaProyectosEnSelect(); }
+            if(idSeccion === 'sec-entregables') { 
+                cargarEntregables(); 
+                cargarListaEstudiantesEnSelect();
+                cargarListaActividadesEnSelect();
+            }
+        }
+
+        // --- FUNCIONES REUTILIZABLES PARA CARGAR SELECTS ---
+        function cargarOpciones(url, selectId, valueField, textField) {
+            fetch(url).then(res => res.json()).then(data => {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">-- Seleccione --</option>';
+                data.forEach(item => select.innerHTML += `<option value="${item[valueField]}">${item[textField]}</option>`);
+            });
+        }
+        function cargarListaDocentesEnSelect() { cargarOpciones(API_DOCENTES, 'proy-docente', 'idDocente', 'nombre'); }
+        function cargarListaProyectosEnSelect() { cargarOpciones(API_PROYECTOS, 'act-proyecto', 'idProyecto', 'nombre'); }
+        function cargarListaEstudiantesEnSelect() { cargarOpciones(API_ESTUDIANTES, 'ent-estudiante', 'idEstudiante', 'nombre'); }
+        function cargarListaActividadesEnSelect() { cargarOpciones(API_ACTIVIDADES, 'ent-actividad', 'idActividad', 'nombre'); }
+
+
+        // --- LÓGICA ESTUDIANTES ---
+        function cargarEstudiantes() {
+            fetch(API_ESTUDIANTES).then(res => res.json()).then(data => {
+                const tbody = document.getElementById('tablaEstudiantes');
+                tbody.innerHTML = '';
+                data.forEach(e => tbody.innerHTML += `<tr><td>${e.idEstudiante}</td><td>${e.nombre}</td><td>${e.correo}</td><td>${e.programaAcademico}</td><td><button class="btn-delete" onclick="eliminarFila('${API_ESTUDIANTES}', ${e.idEstudiante}, cargarEstudiantes)">Eliminar</button></td></tr>`);
+            });
+        }
+        document.getElementById('formEstudiante').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const body = { nombre: document.getElementById('est-nombre').value, correo: document.getElementById('est-correo').value, programaAcademico: document.getElementById('est-programa').value };
+            guardarDatos(API_ESTUDIANTES, body, this, cargarEstudiantes);
+        });
+
+        // --- LÓGICA DOCENTES ---
+        function cargarDocentes() {
+            fetch(API_DOCENTES).then(res => res.json()).then(data => {
+                const tbody = document.getElementById('tablaDocentes');
+                tbody.innerHTML = '';
+                data.forEach(d => tbody.innerHTML += `<tr><td>${d.idDocente}</td><td>${d.nombre}</td><td>${d.correo}</td><td>${d.area}</td><td><button class="btn-delete" onclick="eliminarFila('${API_DOCENTES}', ${d.idDocente}, cargarDocentes)">Eliminar</button></td></tr>`);
+            });
+        }
+        document.getElementById('formDocente').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const body = { nombre: document.getElementById('doc-nombre').value, correo: document.getElementById('doc-correo').value, area: document.getElementById('doc-area').value };
+            guardarDatos(API_DOCENTES, body, this, cargarDocentes);
+        });
+
+        // --- LÓGICA PROYECTOS ---
+        function cargarProyectos() {
+            fetch(API_PROYECTOS).then(res => res.json()).then(data => {
+                const tbody = document.getElementById('tablaProyectos');
+                tbody.innerHTML = '';
+                data.forEach(p => {
+                    const nombreDocente = p.docente ? p.docente.nombre : 'Sin asignar';
+                    tbody.innerHTML += `<tr><td>${p.idProyecto}</td><td>${p.nombre}</td><td>${p.fechaInicio} a ${p.fechaFin}</td><td>${nombreDocente}</td><td><button class="btn-delete" onclick="eliminarFila('${API_PROYECTOS}', ${p.idProyecto}, cargarProyectos)">Eliminar</button></td></tr>`;
+                });
+            });
+        }
+        document.getElementById('formProyecto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const body = { 
+                nombre: document.getElementById('proy-nombre').value, descripcion: document.getElementById('proy-desc').value, 
+                fechaInicio: document.getElementById('proy-inicio').value, fechaFin: document.getElementById('proy-fin').value,
+                docente: { idDocente: parseInt(document.getElementById('proy-docente').value) } 
+            };
+            guardarDatos(API_PROYECTOS, body, this, cargarProyectos);
+        });
+
+        // --- LÓGICA ACTIVIDADES ---
+        function cargarActividades() {
+            fetch(API_ACTIVIDADES).then(res => res.json()).then(data => {
+                const tbody = document.getElementById('tablaActividades');
+                tbody.innerHTML = '';
+                data.forEach(a => {
+                    const nombreProyecto = a.proyecto ? a.proyecto.nombre : 'Sin asignar';
+                    tbody.innerHTML += `<tr><td>${a.idActividad}</td><td>${a.nombre}</td><td>${a.fechaEntrega}</td><td>${nombreProyecto}</td><td><button class="btn-delete" onclick="eliminarFila('${API_ACTIVIDADES}', ${a.idActividad}, cargarActividades)">Eliminar</button></td></tr>`;
+                });
+            });
+        }
+        document.getElementById('formActividad').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const body = { 
+                nombre: document.getElementById('act-nombre').value, descripcion: document.getElementById('act-desc').value, 
+                fechaEntrega: document.getElementById('act-entrega').value,
+                proyecto: { idProyecto: parseInt(document.getElementById('act-proyecto').value) } 
+            };
+            guardarDatos(API_ACTIVIDADES, body, this, cargarActividades);
+        });
+
+        // --- LÓGICA ENTREGABLES ---
+        function cargarEntregables() {
+            fetch(API_ENTREGABLES).then(res => res.json()).then(data => {
+                const tbody = document.getElementById('tablaEntregables');
+                tbody.innerHTML = '';
+                data.forEach(ent => {
+                    const nomEstudiante = ent.estudiante ? ent.estudiante.nombre : 'Sin asignar';
+                    const nomActividad = ent.actividad ? ent.actividad.nombre : 'Sin asignar';
+                    tbody.innerHTML += `<tr><td>${ent.idEntregable}</td><td>${nomEstudiante}</td><td>${nomActividad}</td><td>${ent.estado}</td><td>${ent.fechaSubida}</td><td><button class="btn-delete" onclick="eliminarFila('${API_ENTREGABLES}', ${ent.idEntregable}, cargarEntregables)">Eliminar</button></td></tr>`;
+                });
+            });
+        }
+        document.getElementById('formEntregable').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const body = { 
+                estado: document.getElementById('ent-estado').value, 
+                fechaSubida: document.getElementById('ent-fecha').value,
+                estudiante: { idEstudiante: parseInt(document.getElementById('ent-estudiante').value) },
+                actividad: { idActividad: parseInt(document.getElementById('ent-actividad').value) } 
+            };
+            guardarDatos(API_ENTREGABLES, body, this, cargarEntregables);
+        });
+
+
+        // --- FUNCIONES GLOBALES PARA GUARDAR Y ELIMINAR ---
+        function guardarDatos(url, body, formElement, recargarFuncion) {
+            fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+                .then(res => { if(res.ok) { formElement.reset(); recargarFuncion(); } else { alert("Error al guardar"); } });
+        }
+        
+        function eliminarFila(url, id, recargarFuncion) {
+            if(confirm('¿Seguro que deseas eliminar el registro?')) fetch(`${url}/${id}`, { method: 'DELETE' }).then(res => { if(res.ok) recargarFuncion(); });
+        }
+
+        // Iniciar
+        cargarEstudiantes();
+    </script>
+</body>
+</html>
