@@ -14,14 +14,14 @@ public class InicioAppListener implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         System.out.println("=====================================================");
-        System.out.println("⏳ Despertando a JPA y conectando a MySQL...");
+        System.out.println("Despertando a JPA y conectando a MySQL...");
         
         try {
             // El nombre "GestionProyectosPU" debe ser EXACTAMENTE el que pusimos en persistence.xml
             emf = Persistence.createEntityManagerFactory("GestionProyectosPU");
-            System.out.println("✅ ¡JPA inicializado! Revisa phpMyAdmin, las tablas deberían estar ahí.");
+            System.out.println("Las tablas deben estar creadas");
         } catch (Exception e) {
-            System.out.println("❌ Error al iniciar JPA: " + e.getMessage());
+            System.out.println("Error al iniciar o crear tablas." + e.getMessage());
         }
         System.out.println("=====================================================");
     }
@@ -31,7 +31,7 @@ public class InicioAppListener implements ServletContextListener {
         // Apagamos JPA limpiamente cuando apagues Tomcat
         if (emf != null && emf.isOpen()) {
             emf.close();
-            System.out.println("🛑 JPA cerrado correctamente.");
+            System.out.println("Apagado automatico y seguro.");
         }
     }
 }

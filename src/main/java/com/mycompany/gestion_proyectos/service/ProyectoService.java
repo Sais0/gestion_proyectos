@@ -12,7 +12,7 @@ public class ProyectoService {
         try (EntityManager em = JPAUtil.getEntityManager()) {
             em.getTransaction().begin();
             
-            // Relacionar el docente real de la base de datos con este proyecto
+            // Relacionar el docente real de la base de datos
             if (proyecto.getDocente() != null && proyecto.getDocente().getIdDocente() != null) {
                 Docente docenteReal = em.find(Docente.class, proyecto.getDocente().getIdDocente());
                 proyecto.setDocente(docenteReal);

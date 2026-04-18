@@ -180,7 +180,7 @@
             }
         }
 
-        // --- FUNCIONES REUTILIZABLES PARA CARGAR SELECTS ---
+        // FUNCIONES PARA CARGAR SELECTS
         function cargarOpciones(url, selectId, valueField, textField) {
             fetch(url).then(res => res.json()).then(data => {
                 const select = document.getElementById(selectId);
@@ -194,7 +194,7 @@
         function cargarListaActividadesEnSelect() { cargarOpciones(API_ACTIVIDADES, 'ent-actividad', 'idActividad', 'nombre'); }
 
 
-        // --- LÓGICA ESTUDIANTES ---
+        // LÓGICA ESTUDIANTES
         function cargarEstudiantes() {
             fetch(API_ESTUDIANTES).then(res => res.json()).then(data => {
                 const tbody = document.getElementById('tablaEstudiantes');
@@ -208,7 +208,7 @@
             guardarDatos(API_ESTUDIANTES, body, this, cargarEstudiantes);
         });
 
-        // --- LÓGICA DOCENTES ---
+        // LÓGICA DOCENTES
         function cargarDocentes() {
             fetch(API_DOCENTES).then(res => res.json()).then(data => {
                 const tbody = document.getElementById('tablaDocentes');
@@ -222,7 +222,7 @@
             guardarDatos(API_DOCENTES, body, this, cargarDocentes);
         });
 
-        // --- LÓGICA PROYECTOS ---
+        // LÓGICA PROYECTOS
         function cargarProyectos() {
             fetch(API_PROYECTOS).then(res => res.json()).then(data => {
                 const tbody = document.getElementById('tablaProyectos');
@@ -243,7 +243,7 @@
             guardarDatos(API_PROYECTOS, body, this, cargarProyectos);
         });
 
-        // --- LÓGICA ACTIVIDADES ---
+        // LÓGICA ACTIVIDADES
         function cargarActividades() {
             fetch(API_ACTIVIDADES).then(res => res.json()).then(data => {
                 const tbody = document.getElementById('tablaActividades');
@@ -264,7 +264,7 @@
             guardarDatos(API_ACTIVIDADES, body, this, cargarActividades);
         });
 
-        // --- LÓGICA ENTREGABLES ---
+        // LÓGICA ENTREGABLES
         function cargarEntregables() {
             fetch(API_ENTREGABLES).then(res => res.json()).then(data => {
                 const tbody = document.getElementById('tablaEntregables');
@@ -288,7 +288,7 @@
         });
 
 
-        // --- FUNCIONES GLOBALES PARA GUARDAR Y ELIMINAR ---
+        // FUNCIONES GLOBALES PARA GUARDAR Y ELIMINAR
         function guardarDatos(url, body, formElement, recargarFuncion) {
             fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
                 .then(res => { if(res.ok) { formElement.reset(); recargarFuncion(); } else { alert("Error al guardar"); } });

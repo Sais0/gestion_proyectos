@@ -14,13 +14,11 @@ public class EstudianteResource {
 
     private EstudianteService estudianteService = new EstudianteService();
 
-    // GET: Listar todos los estudiantes
     @GET
     public List<Estudiante> getEstudiantes() {
         return estudianteService.listarTodos();
     }
 
-    // POST: Crear un nuevo estudiante
     @POST
     public Response crearEstudiante(Estudiante estudiante) {
         // Validar que no haya datos nulos (Requisito del PDF)
@@ -32,7 +30,6 @@ public class EstudianteResource {
         return Response.status(Response.Status.CREATED).entity(estudiante).build();
     }
 
-    // DELETE: Eliminar un estudiante por su ID
     @DELETE
     @Path("{id}")
     public Response eliminarEstudiante(@PathParam("id") Long id) {
